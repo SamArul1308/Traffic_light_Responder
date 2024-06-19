@@ -1,1 +1,1 @@
-Traffic Light Responder
+Traffic Light Responder Component
