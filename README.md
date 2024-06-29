@@ -13,3 +13,9 @@ Integrates traffic light data from sensors and V2X input to stop at signals or p
 |              |     Topic                   |     Message    |     Description                        |
 |--------------|-----------------------------|----------------|----------------------------------------|
 |     Input    |     /traffic_light_state    |                |     Traffic light   status received    |
+
+### Output
+|               |     Topic                  |     Message    |     Description                                              |
+|---------------|----------------------------|----------------|--------------------------------------------------------------|
+|     Output    |     /environment_update    |                |     Mapping the environment   with the help of sensor fusion    |
+|     Output    |     /platoon_network       |                |     Form a   platoon network based on traffic lights         |
