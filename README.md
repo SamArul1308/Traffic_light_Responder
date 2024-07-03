@@ -14,7 +14,7 @@ Sam Schwartz Arul Agastus
 ### Input
 |     Topic                   |     Message    |     Description                        |
 |-----------------------------|----------------|----------------------------------------|
-|     /traffic_light_state    |                |     Traffic light   status received    |
+|     /traffic_light_detected |                |     Traffic light status received    |
 
 ### Output
 |     Topic                  |     Message    |     Description                                              |
