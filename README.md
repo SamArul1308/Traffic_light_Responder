@@ -12,12 +12,12 @@ Integrates traffic light data from sensors and V2X input to stop at signals or p
 Sam Schwartz Arul Agastus
 
 ### Input
-|              |     Topic                   |     Message    |     Description                        |
-|--------------|-----------------------------|----------------|----------------------------------------|
-|     Input    |     /traffic_light_state    |                |     Traffic light   status received    |
+|     Topic                   |     Message    |     Description                        |
+|-----------------------------|----------------|----------------------------------------|
+|     /traffic_light_state    |                |     Traffic light   status received    |
 
 ### Output
-|               |     Topic                  |     Message    |     Description                                              |
-|---------------|----------------------------|----------------|--------------------------------------------------------------|
-|     Output    |     /environment_update    |                |     Mapping the environment   with the help of sensor fusion    |
-|     Output    |     /platoon_network       |                |     Form a   platoon network based on traffic lights         |
+|     Topic                  |     Message    |     Description                                              |
+|----------------------------|----------------|--------------------------------------------------------------|
+|     /environment_update    |                |     Mapping the environment   with the help of sensor fusion    |
+|     /platoon_planner       |                |     Form a   platoon network based on traffic lights         |
