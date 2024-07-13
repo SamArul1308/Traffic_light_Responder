@@ -14,7 +14,7 @@ Sam Schwartz Arul Agastus
 ### Input
 |     Topic                   |     Message    |     Description                        |
 |-----------------------------|----------------|----------------------------------------|
-|     /traffic_light_detected |                |     Traffic light status received    |
+|     /traffic_light_detected | [ks_msgs/msg/TrafficLightDetector.msg](https://git.hs-coburg.de/KickStart/ks_msgs/src/branch/main/msg/TrafficLightDetector.msg)                      |     Traffic light status received    |
 
 ### Output
 |     Topic                  |     Message    |     Description                                              |
