@@ -19,5 +19,4 @@ Sam Schwartz Arul Agastus
 ### Output
 |     Topic                  |     Message    |     Description                                              |
 |----------------------------|----------------|--------------------------------------------------------------|
-|     /environment_update    |                |     Mapping the environment   with the help of sensor fusion    |
-|     /platoon_planner       |                |     Form a   platoon network based on traffic lights         |
+|     /platoon_planner       | std_msgs/msg/String.msg   |     Form a   platoon network based on traffic lights         |
