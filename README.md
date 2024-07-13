@@ -19,4 +19,4 @@ Sam Schwartz Arul Agastus
 ### Output
 |     Topic                  |     Message    |     Description                                              |
 |----------------------------|----------------|--------------------------------------------------------------|
-|     /platoon_planner       | std_msgs/msg/String.msg   |     Form a   platoon network based on traffic lights         |
+|     /platoon_planner       | [std_msgs/msg/String.msg](https://github.com/ros2/common_interfaces/blob/rolling/std_msgs/msg/String.msg)                                          |     Form a   platoon network based on traffic lights         |
