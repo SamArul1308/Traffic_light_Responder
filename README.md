@@ -14,9 +14,9 @@ Sam Schwartz Arul Agastus
 ### Input
 |     Topic                   |     Message    |     Description                        |
 |-----------------------------|----------------|----------------------------------------|
-|     /traffic_light_detected | [ks_msgs/msg/TrafficLightDetector.msg](https://git.hs-coburg.de/KickStart/ks_msgs/src/branch/main/msg/TrafficLightDetector.msg)                      |     Traffic light status received    |
+|     /traffic_light_detector | [ks_msgs/msg/TrafficLightDetector.msg](https://git.hs-coburg.de/KickStart/ks_msgs/src/branch/main/msg/TrafficLightDetector.msg)                      |     Traffic light status received for the specific signal, where the vehicle is headed    |
 
 ### Output
 |     Topic                  |     Message    |     Description                                              |
 |----------------------------|----------------|--------------------------------------------------------------|
-|     /platoon_planner       | [std_msgs/msg/String.msg](https://github.com/ros2/common_interfaces/blob/rolling/std_msgs/msg/String.msg)                                          |     Form a   platoon network based on traffic lights         |
+|     /Environment_planner       | [std_msgs/msg/String.msg](https://github.com/ros2/common_interfaces/blob/rolling/std_msgs/msg/String.msg)                                          |     Form a   platoon network based on traffic lights         |
