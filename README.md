@@ -15,7 +15,7 @@ Next build the packages and source the file
 colcon build
 source intall/setup.bash
 ```
-Run the rosbag file and execute by giving the following commands for subcribing and publishing the information
+Run the rosbag file and execute by giving the following commands for subcribing spat and publishing cam messages
 ```
 ros2 bag play -l ros2bag_0.db3
 ros2 run ks_traffic_light_responder responder
