@@ -19,4 +19,4 @@ Sam Schwartz Arul Agastus
 ### Output
 |     Topic                  |     Message    |     Description                                              |
 |----------------------------|----------------|--------------------------------------------------------------|
-| /Traffic_Light_State_Change| [ks_msgs/msg/TrafficLightStateChange.msg](https://github.com/ros2/common_interfaces/blob/rolling/std_msgs/msg/String.msg)                                          |     Form a platoon network based on traffic lights status         |
+| /traffic_light_state_change| [ks_msgs/msg/TrafficLightStateChange.msg](https://github.com/ros2/common_interfaces/blob/rolling/std_msgs/msg/String.msg)                                          |     Form a platoon network based on traffic lights status         |
