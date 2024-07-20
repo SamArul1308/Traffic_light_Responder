@@ -1,20 +1,36 @@
 # Traffic Light Responder Component
 Integrates traffic light data from sensors and V2X input to stop at signals or pass through the intersection
 
-## Description
-|     Component     |     Traffic Light Responder                                                                                                                                                                                                                                                                                                    |
-|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|                                                                                                                                                                                                                                                                                                  
-|     Input         |     Information of current and upcoming states of  Traffic light is been received                                                                                                                                                                                                                                              |
-|     Processing    |     Through V2I Communication,    <div> If the signal is red, the   vehicle stop at the signal</div>    <div> If the signal is green, the   vehicle pass the intersection with or without platoon network </div>                                                                                                                                     |
-|     Output        |     <div> Updating the platoon planner based on traffic light status.</div>   |
-
 ## Author
 Sam Schwartz Arul Agastus
+
+## Installations
+Before implementing, we need to clone our ks_msgs and ks_traffic_light_responder repository from the GitHub server to the local system, by giving the command below
+```
+git clone https://git.hs-coburg.de/KickStart/ks_msgs.git
+git clone https://git.hs-coburg.de/KickStart/ks_traffic_light_responder.git
+```
+Next build the packages and source the file
+```
+colcon build
+source intall/setup.bash
+```
+Run the rosbag file and execute by giving the following commands for subcribing and publishing the information
+```
+ros2 bag play -l ros2bag_0.db3
+ros2 run ks_traffic_light_responder responder
+```
+                                                                                                                                                                                                                                                                                                 
+
+
 
 ### Input
 |     Topic                   |     Message    |     Description                        |
 |-----------------------------|----------------|----------------------------------------|
 |     /traffic_light_detector | [ks_msgs/msg/TrafficLightDetector.msg](https://git.hs-coburg.de/KickStart/ks_msgs/src/branch/main/msg/TrafficLightDetector.msg)                      |     Traffic light status received for the specific signal, where the vehicle is headed    |
+
+## Processing
+Through V2I Communication, <div> If the signal is red, the vehicle stop at the signal</div>  <div>If the signal is green, the vehicle pass the intersection with or without platoon network </div> 
 
 ### Output
 |     Topic                  |     Message    |     Description                                              |
