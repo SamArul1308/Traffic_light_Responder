@@ -21,6 +21,12 @@ Through V2I Communication,
 |----------------------------|----------------|--------------------------------------------------------------|
 | /traffic_light_state_change| [ks_msgs/msg/TrafficLightStateChange.msg](https://github.com/ros2/common_interfaces/blob/rolling/std_msgs/msg/String.msg)                                          |     Form a platoon network based on traffic lights status         |
 
+## Block Diagram
+<div align="center">
+    <img src="Block Diagram.png" width=800 height=100>
+</div>
+
+
 ## Installations
 Before implementing, we need to clone our ks_msgs, V2x and  ks_traffic_light_responder repository from the GitHub server to the local system, by giving the command below
 ```
@@ -38,7 +44,7 @@ Run the rosbag file and execute by giving the following commands for subcribing 
 ros2 run ks_traffic_light_responder responder 
 ```
 
-## Node Visualization
+## Rqt Node Graph
 <div align="center">
-    <img src="Node_Visualization.png" width=800 height=100>
+    <img src="Rqt Node graph.png" width=700 height=200>
 </div>
