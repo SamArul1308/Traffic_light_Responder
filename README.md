@@ -46,5 +46,5 @@ ros2 run ks_traffic_light_responder responder
 
 ## Rqt Node Graph
 <div align="center">
-    <img src="Rqt Node graph.png" width=700 height=200>
+    <img src="Rqt Node graph.jpg" width=700 height=200>
 </div>
