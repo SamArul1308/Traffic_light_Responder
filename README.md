@@ -23,7 +23,7 @@ ros2 run ks_traffic_light_responder responder
 
 ## Node Visualization
 <div align="center">
-    <img src="Node_Visualization.png" width=600 height=400>
+    <img src="Node_Visualization.png" width=800 height=200>
 </div>
                                                                                                                                                                                                                                                                                                  
 
