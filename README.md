@@ -21,7 +21,7 @@ ros2 bag play -l ros2bag_0.db3
 ros2 run ks_traffic_light_responder responder 
 ```
 
-## Node Visualization
+## Component Interface
 <div align="center">
     <img src="Node_Visualization.png" width=800 height=100>
 </div>
