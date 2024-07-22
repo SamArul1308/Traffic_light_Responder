@@ -35,7 +35,7 @@ ros2 run ks_traffic_light_responder responder
 |     /traffic_light_detector | [ks_msgs/msg/TrafficLightDetector.msg](https://git.hs-coburg.de/KickStart/ks_msgs/src/branch/main/msg/TrafficLightDetector.msg)                      |     Traffic light status received for the specific signal, where the vehicle is headed    |
 
 ## Processing
-Through V2I Communication, <div> If the signal is red, the vehicle stop at the signal</div><div> It creates a new platoon with respect to the event state 3</div><div>If the signal is green, the vehicle pass the intersection with platoon network with respect to the event state 6 and it calculates the time of change from the previous state to the current state  </div> 
+Through V2I Communication, <div> If the signal is red, the vehicle stop at the signal</div><div> It creates a new platoon with respect to the event state 3</div><div>If the signal is green, the vehicle pass the intersection with platoon network with respect to the event state 6</div><div>Upon receiving the messages It compares the current event state and the previous event state</div><div>it calculates the time of change between the event states </div> 
 
 ### Output
 |     Topic                  |     Message    |     Description                                              |
