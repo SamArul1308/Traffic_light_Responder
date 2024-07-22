@@ -5,10 +5,11 @@ Integrates traffic light data from sensors and V2X input to stop at signals or p
 Sam Schwartz Arul Agastus
 
 ## Installations
-Before implementing, we need to clone our ks_msgs and ks_traffic_light_responder repository from the GitHub server to the local system, by giving the command below
+Before implementing, we need to clone our ks_msgs, V2x and  ks_traffic_light_responder repository from the GitHub server to the local system, by giving the command below
 ```
 git clone https://git.hs-coburg.de/KickStart/ks_msgs.git
 git clone https://git.hs-coburg.de/KickStart/ks_traffic_light_responder.git
+git clone https://git.hs-coburg.de/Autonomous_Driving/v2x.git
 ```
 Next build the packages and source the file
 ```
