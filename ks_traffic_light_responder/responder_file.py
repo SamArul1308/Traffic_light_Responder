@@ -1,75 +1,88 @@
 import rclpy
 from rclpy.node import Node
-from ks_msgs.msg import TrafficLightDetector, TrafficLightStateChange  # Import the updated message type
-from std_msgs.msg import Int32
-import time
+from ks_msgs.msg import SignalState, EgoSignalState  # Import the updated message type
+from geometry_msgs.msg import PoseStamped
+import numpy as np
 
 class TrafficLightResponder(Node):
     def __init__(self):
         super().__init__('traffic_light_responder')
         
-        # Create a subcription to the 'traffic_light_detector' topic
+        # Subscribe to the 'traffic_light_detector' topic
         self.subscription = self.create_subscription(
-            TrafficLightDetector,
-            'traffic_light_detector',
+            SignalState,
+            'signal_state',
             self.traffic_light_callback,
             10)
+        
+        # Subscribe to the 'ego_pose' topic for position information
+        self.pose_subscription = self.create_subscription(
+            PoseStamped,
+            'ego_pose5',
+            self.pose_callback,
+            10)
+        
         # Create a publisher for the 'traffic_light_state_change' topic
         self.state_change_publisher = self.create_publisher(
-            TrafficLightStateChange,
-            'traffic_light_state_change',
+            EgoSignalState,
+            'signal_state5',
             10)
-            
-        # Initialize the last state and last change time variables
-        self.last_state = None
-        self.last_change_time = None
+
+        # Store the ego position
+        self.ego_position = None
+
+        # Define boundaries for signal groups within each intersection
+        self.signal_group_boundaries = {
+            1: {  # Intersection 1
+                1: {'xmin': 4.0, 'xmax': 6.5, 'ymin': 2.0, 'ymax': 3.0},  # Signal Group 1
+                2: {'xmin': 3.0, 'xmax': 4, 'ymin': 0.0, 'ymax': 2.0},  # Signal Group 2
+                3: {'xmin': 1.0, 'xmax': 3.0, 'ymin': 2.0, 'ymax': 2.6},  # Signal Group 3
+                4: {'xmin': 3.0, 'xmax': 4.0, 'ymin': 3.0, 'ymax': 5.5},  # Signal Group 4
+            },
+            2: {  # Intersection 2
+                5: {'xmin': 1.0, 'xmax': 3, 'ymin': 2.4, 'ymax': 3.0},  # Signal Group 5
+                6: {'xmin': 0.0, 'xmax': 1.0, 'ymin': 0.0, 'ymax': 2.0},  # Signal Group 6
+                8: {'xmin': 0.0, 'xmax': 1.0, 'ymin': 3.0, 'ymax': 5.5},  # Signal Group 8
+            },
+        }
+
+    def pose_callback(self, msg):
+        # Update ego position
+        self.ego_position = (msg.pose.position.x, msg.pose.position.y)
+        self.get_logger().info(f"Ego position updated: {self.ego_position}")
 
     def traffic_light_callback(self, msg):
-        current_time = int(time.time() * 1000)  # Current time in milliseconds
+        if not self.ego_position:
+            self.get_logger().warn("Ego position not available yet.")
+            return
 
-        if self.last_state is not None:# and self.last_state != msg.event_state:
-            if self.last_state != msg.event_state:
-                print("\n\n\n\n\n")
-            state_change_msg = TrafficLightStateChange()
-            state_change_msg.previous_state = self.last_state
-            state_change_msg.current_state = msg.event_state
-            state_change_msg.time_of_change = msg.start_time
-            # Determine action for platoon networks
-            if self.last_state in [5,6] and msg.event_state==6:
-                state_change_msg.state_to_platoon = 2  # Signal to start moving
-                self.get_logger().info('Signal to start moving') 
-            elif self.last_state in [5, 6] and msg.event_state == 3:
-                state_change_msg.state_to_platoon = 0  # Disband platoons
-                self.get_logger().info('Disbanding platoons')
-            elif msg.event_state == 3:
-                state_change_msg.state_to_platoon = 1  # Form new platoons
-                self.get_logger().info('Creating new platoons')    
-            elif self.last_state == 3 and msg.event_state in [5, 6]:
-                state_change_msg.state_to_platoon = 2  # Signal to start moving
-                self.get_logger().info('Signal to start moving')   
-            
-            # Publish the state change message              
-            self.state_change_publisher.publish(state_change_msg)
-            self.get_logger().info('Published Traffic Light State Change message:')
-            self.get_logger().info(f'Previous State: {state_change_msg.previous_state}')
-            self.get_logger().info(f'Current State: {state_change_msg.current_state}')
-            self.get_logger().info(f'Time of Change: {state_change_msg.time_of_change}')
-            self.get_logger().info(f'State to Platoon: {state_change_msg.state_to_platoon}')
-            print('\n')
-        # Update the last state and last change time 
-        self.last_state = msg.event_state
-        self.last_change_time = current_time
-        
-        # Log received message details
-        self.get_logger().info('Received Traffic Light Responder message:')
-        self.get_logger().info(f'Movement Name: {msg.movement_name}')
-        self.get_logger().info(f'Signal Group: {msg.signal_group}')
-        self.get_logger().info(f'Event State: {msg.event_state}')
-        self.get_logger().info(f'Start Time: {msg.start_time}')
-        self.get_logger().info(f'Min End Time: {msg.min_end_time}')
-        self.get_logger().info(f'Max End Time: {msg.max_end_time}')
-        self.get_logger().info(f'Likely Time: {msg.likely_time}')
-        print('\n')
+        # Extract signal state information
+        intersection_id = msg.intersection_id
+        signal_group = msg.signal_group
+        event_state = msg.event_state
+
+        # Check if intersection ID exists
+        if intersection_id not in self.signal_group_boundaries:
+            self.get_logger().warn(f"Intersection ID {intersection_id} not defined.")
+            return
+
+        # Get signal group boundaries for the intersection
+        signal_groups = self.signal_group_boundaries[intersection_id]
+
+        # Identify the signal group based on ego position
+        for group_id, boundary in signal_groups.items():
+            if (boundary['xmin'] <= self.ego_position[0] <= boundary['xmax'] and
+                boundary['ymin'] <= self.ego_position[1] <= boundary['ymax']):
+                # Publish the corresponding signal state
+                ego_signal_msg = EgoSignalState()
+                ego_signal_msg.intersection_id = intersection_id
+                ego_signal_msg.signal_group = group_id
+                ego_signal_msg.event_state = event_state
+                self.state_change_publisher.publish(ego_signal_msg)
+                self.get_logger().info(
+                    f"Published signal state: Intersection {intersection_id}, "
+                    f"Signal Group {group_id}, Event State {event_state}")
+                return
 
 def main(args=None):
     rclpy.init(args=args)
