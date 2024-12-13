@@ -1,34 +1,34 @@
 # Traffic Light Responder Component
-Integrates traffic light data from sensors and V2X input to stop at signals and pass through the intersection
+Integrates traffic light data from V2X reciever with the position of ego vehicle to know the exact event state that is corresponds to the vehicle based on its pose.
 
 ## Author
-Sam Schwartz Arul Agastus
+Saiprakash Reddy Rayavaram
 
 ### Input
 |     Topic                   |     Message    |     Description                        |
 |-----------------------------|----------------|----------------------------------------|
-|     /traffic_light_detector | [ks_msgs/msg/TrafficLightDetector.msg](https://git.hs-coburg.de/KickStart/ks_msgs/src/branch/main/msg/TrafficLightDetector.msg)                      |     Traffic light status received for the specific signal, where the vehicle is headed    |
+|     /signal_state | [ks_msgs/msg/SignalState.msg](https://git.hs-coburg.de/KickStart/ks_msgs/src/branch/main/msg/SignalState.msg)                      |     Information of Intersection, signal group and event state    |
+| /ego_pose5 | [/geometry_msgs/PoseStamped.msg](http://docs.ros.org/en/noetic/api/geometry_msgs/html/msg/PoseStamped.html) | Pose of the ego vehicle in the model city coordinates |
 
 ## Processing
-Through V2I Communication, 
-- If the signal is red, the vehicle stop at the signal 
-- It creates a new platoon with respect to the event state "3".
-- If the signal is green, the vehicle pass the intersection with platoon network with respect to the event state "6".
-- Upon receiving the messages it compares the current and the previous event state to calculate the time of change between them.
+- It takes the information of intersection id, signal group and corresponding evenr state to that signal group. and the pose of the vehicle.
+- It fiters the signal group based on the boundary boxes assigned to each signal group.
+- When the position of the vehicle is the boundary box it takes the corresponding event state of the signal group.
+- It publishes the specific intersection id, signal group and the event state with dynamic updates.
 
 ### Output
 |     Topic                  |     Message    |     Description                                              |
 |----------------------------|----------------|--------------------------------------------------------------|
-| /traffic_light_state_change| [ks_msgs/msg/TrafficLightStateChange.msg](https://github.com/ros2/common_interfaces/blob/rolling/std_msgs/msg/String.msg)                                          |     Form a platoon network based on traffic lights status         |
+| /signal_state5| [ks_msgs/msg/EgoSignalState.msg](https://git.hs-coburg.de/KickStart/ks_msgs/src/branch/main/msg/EgoSignalState.msg)                                          |     Information of specific intersection id, signal group and event state based on Pose of vehicle.        |
 
 ## Block Diagram
 <div align="center">
-    <img src="Block Diagram.png" width=800 height=100>
+    <img src="https://git.hs-coburg.de/KickStart/ks_traffic_light_responder/src/branch/main/images/Traffic_Light_Responder_Block_Diagram.png" width=800 height=250>
 </div>
 
 
 ## Installations
-Before implementing, we need to clone our ks_msgs, V2x, and ks_traffic_light_responder repository from the GitHub server to the local system using the command below.
+Before implementing, we need to clone our ks_msgs, v2x, and ks_traffic_light_responder repository from the GitHub server to the local system using the command below.
 ```
 git clone https://git.hs-coburg.de/KickStart/ks_msgs.git
 git clone https://git.hs-coburg.de/KickStart/ks_traffic_light_responder.git
@@ -45,7 +45,7 @@ ros2 run ks_traffic_light_responder responder
 ```
 By providing the following command below, you can view the messages that is being published.
 ```
-ros2 topic echo /traffic_light_state_change
+ros2 topic echo /signal_state5
 ```
 To visualize the topic name and nodes, run the command below.
 ```
@@ -53,5 +53,5 @@ rqt
 ```
 ## Rqt Node Graph
 <div align="center">
-    <img src="Rqt Node graph.jpg" width=700 height=400>
+    <img src="https://git.hs-coburg.de/KickStart/ks_traffic_light_responder/src/branch/main/images/Node%20Graph.png" width=700 height=300>
 </div>
