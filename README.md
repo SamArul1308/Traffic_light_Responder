@@ -23,7 +23,7 @@ Saiprakash Reddy Rayavaram
 
 ## Block Diagram
 <div align="center">
-    <img src="https://git.hs-coburg.de/KickStart/ks_traffic_light_responder/src/branch/main/images/Traffic_Light_Responder_Block_Diagram.png" width=800 height=250>
+    <img src="images/Traffic_Light_Responder_Block_Diagram.png" width=800 height=250>
 </div>
 
 
@@ -53,5 +53,5 @@ rqt
 ```
 ## Rqt Node Graph
 <div align="center">
-    <img src="https://git.hs-coburg.de/KickStart/ks_traffic_light_responder/src/branch/main/images/Node%20Graph.png" width=700 height=300>
+    <img src="images/Node%20Graph.png" width=700 height=300>
 </div>
