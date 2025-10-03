@@ -2,7 +2,7 @@
 Integrates traffic light data from V2X reciever with the position of ego vehicle to know the exact event state that is corresponds to the vehicle based on its pose.
 
 ## Author
-Saiprakash Reddy Rayavaram
+Sam Schwartz Aru Agastus
 
 ### Input
 |     Topic                   |     Message    |     Description                        |
